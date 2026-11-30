@@ -237,15 +237,18 @@ async function pngFileOfSize(page, size, name) {
 
     const chunk = Buffer.alloc(1024 * 1024, 0);
     let remaining = padding;
+    let checksum = zlib.crc32(type);
 
     while (remaining > 0) {
       const bytes = Math.min(chunk.length, remaining);
-      await fd.write(chunk.subarray(0, bytes));
+      const data = chunk.subarray(0, bytes);
+      await fd.write(data);
+      checksum = zlib.crc32(data, checksum);
       remaining -= bytes;
     }
 
     const crc = Buffer.alloc(4);
-    crc.writeUInt32BE(zlib.crc32(type));
+    crc.writeUInt32BE(checksum);
     await fd.write(crc);
 
     await fd.write(png.subarray(iend));
