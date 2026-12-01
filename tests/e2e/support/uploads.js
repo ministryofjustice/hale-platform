@@ -121,10 +121,18 @@ function fillerBytes(size) {
   return bytes;
 }
 
-// Images WordPress reads and resizes, so they must be real ones. The browser
-// draws them; it has no GIF or AVIF encoder, so those are fixed small images:
-// a 1x1 GIF, and an 8x8 AVIF made with PHP's imageavif().
+// Images WordPress reads and resizes, so they must be real ones: for an image
+// type, WordPress reads the file's header and refuses one that is not that
+// image. The browser draws them; it has no GIF, AVIF or HEIC encoder, so those
+// are fixed small images: a 1x1 GIF, an 8x8 AVIF made with PHP's imageavif(),
+// and an 8x8 HEVC-coded HEIC made with libheif's heif-enc. HEIF uses the same
+// bytes: WordPress identifies both by their ftyp brand, and renames a .heif
+// upload to .heic.
 const CANVAS_TYPES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", jpe: "image/jpeg", webp: "image/webp" };
+const HEIC = Buffer.from(
+  "AAAAHGZ0eXBoZWljAAAAAG1pZjFoZWljbWlhZgAAAXxtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAABoAABAAAAAAAAADMAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABodmMxAAAAAA5waXRtAAAAAAABAAAA/GlwcnAAAADcaXBjbwAAAHVodmNDAQNwAAAAkAAAAAAAHvAA/P34+AAADwNgAAEAGEABDAH//wNwAAADAJAAAAMAAAMAHroCQGEAAQApQgEBA3AAAAMAkAAAAwAAAwAeoCCBBZbqrprm4CGgwIAAAAyAAAADAIRiAAEABkQBwXPBiQAAABNjb2xybmNseAABAA0ABoAAAAAUaXNwZQAAAAAAAABAAAAAQAAAAChjbGFwAAAACAAAAAEAAAAIAAAAAf///8gAAAAC////yAAAAAIAAAAQcGl4aQAAAAADCAgIAAAAGGlwbWEAAAAAAAAAAQABBYECAwWEAAAAO21kYXQAAAAvKAGvEyFkY0D4EPdn/94FbB6VXj/gbsenOyEdwNIggJtASJNdUAsWEICHdqVW3Pg=",
+  "base64",
+);
 const FIXED_IMAGES = {
   gif: {
     mimeType: "image/gif",
@@ -137,6 +145,8 @@ const FIXED_IMAGES = {
       "base64",
     ),
   },
+  heic: { mimeType: "image/heic", buffer: HEIC },
+  heif: { mimeType: "image/heif", buffer: HEIC },
 };
 
 async function drawImage(page, mimeType) {
