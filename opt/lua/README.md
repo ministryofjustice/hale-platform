@@ -419,10 +419,12 @@ server block:
 log_format main '$remote_addr - $remote_user [$time_local] '
                 '"$request" $status $body_bytes_sent '
                 '"$http_referer" "$http_user_agent" '
-                'fw_info=$firewall_info pc=$pagecache_status';
-access_log /dev/stdout main;
+                'host=$host fw_info=$firewall_info pc=$pagecache_status';
+access_log /dev/stdout main if=$access_log_enabled;
 ```
 
+`host=` records nginx's normalized request host without the port, falling back
+to the configured server name if the request supplies none.
 (`pc=` is the page cache's field — see [Page cache → Observability](#observability).)
 
 The firewall contributes one field: **`fw_info`**, set in `firewall.req()`
@@ -606,7 +608,7 @@ only record**. No audit stream entry is written.
 
 | File | Responsibility |
 |---|---|
-| `nginx.conf` | `lua_package_path`, shared dicts, `init_worker_by_lua_block`, the `env` whitelist (`FIREWALL_*`, `PAGECACHE_*`, `REDIS_*`), log format (`fw_info=` + `pc=`). |
+| `nginx.conf` | `lua_package_path`, shared dicts, `init_worker_by_lua_block`, the `env` whitelist (`FIREWALL_*`, `PAGECACHE_*`, `REDIS_*`), log format (`host=` + `fw_info=` + `pc=`). |
 | `wordpress.conf` | Production server block. Firewall: `access_by_lua_block { firewall.req() }`, `log_by_lua_block { firewall.res() }`; `location ^~ /firewall/` restricted to loopback — dispatches all admin endpoints via `firewall.admin.handle_route()`. Page cache: all four `*_by_lua` hooks in the PHP location (see [Page cache → Request lifecycle](#request-lifecycle)) plus the `$pagecache_status` map var. |
 | `localwordpress.conf` | Local-dev equivalent. Same structure, no loopback restriction on `/firewall/`. |
 
