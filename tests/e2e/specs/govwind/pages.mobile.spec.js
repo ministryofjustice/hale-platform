@@ -91,7 +91,7 @@ test.describe("Govwind mobile tests", () => {
     name: "Get support submenu",
     exact: true,
     includeHidden: true,
-  });
+    });
 
     await expect(burgerBtn).toHaveCount(1);
     await expect(burgerBtn).toBeVisible();
@@ -112,7 +112,7 @@ test.describe("Govwind mobile tests", () => {
 
     await expect(subLink).toHaveCount(1);
     await expect(subLink).toBeVisible();
-    
+
     //Click the sub link to navigate to its page
     await subLink.click();
 
