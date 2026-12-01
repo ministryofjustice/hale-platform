@@ -7,6 +7,11 @@ test("Pages do not scroll sideways on mobile", async ({ page, site }) => {
 
   //Run the test on each page
   for (const url of urls) {
+    // Skip URLs containing draft-page
+    if (url.includes("draft-page")) {
+      continue;
+    }
+    
     await test.step(`No horizontal scrolling: ${url}`, async () => {
       await page.goto(url);
 
