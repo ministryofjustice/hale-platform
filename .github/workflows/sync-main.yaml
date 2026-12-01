@@ -14,6 +14,9 @@ name: Sync main into dev and demo
 #                   far the branch is behind/ahead of main, the commits it
 #                   would pull in, which files would conflict, and which
 #                   Composer packages are on different versions.
+#   nuclear         Reset the branch to be an exact copy of main, with the
+#                   same commit history. Everything on the branch that isn't
+#                   on main is discarded. No backup is kept.
 
 on:
   workflow_dispatch:
@@ -34,13 +37,14 @@ on:
           - pr-on-conflict
           - main-wins
           - dry-run
+          - nuclear
 
 permissions:
   contents: read
 
 jobs:
   sync:
-    name: ${{ inputs.strategy == 'dry-run' && 'Compare' || 'Merge' }} main into ${{ matrix.branch }}
+    name: ${{ inputs.strategy == 'dry-run' && 'Compare main with' || inputs.strategy == 'nuclear' && 'Reset to main:' || 'Merge main into' }} ${{ matrix.branch }}
     runs-on: ubuntu-26.04
     permissions:
       contents: write       # push the merge commit
@@ -87,6 +91,18 @@ jobs:
             echo "| Commits on main not in $TARGET | **$behind** |"
             echo "| Commits on $TARGET not in main | **$ahead** |"
             echo
+
+            if [ "$ahead" -gt 0 ]; then
+              echo "<details><summary>☢️ <code>nuclear</code> would discard these $ahead commit(s) that are only on <code>$TARGET</code></summary>"
+              echo
+              echo '```'
+              git log -n 50 --format='%h %s (%an)' "$M..$B"
+              [ "$ahead" -gt 50 ] && echo "... and more"
+              echo '```'
+              echo
+              echo "</details>"
+              echo
+            fi
 
             if [ "$behind" -eq 0 ]; then
               echo "✅ \`$TARGET\` already contains main. A merge would do nothing."
@@ -168,6 +184,31 @@ jobs:
 
           git checkout -B "$TARGET" "origin/$TARGET"
           MAIN_SHA=$(git rev-parse --short origin/main)
+
+          if [ "$STRATEGY" = "nuclear" ]; then
+            OLD=$(git rev-parse HEAD)
+            if [ "$OLD" = "$(git rev-parse origin/main)" ]; then
+              echo "$TARGET is already identical to main, nothing to do."
+              echo "result=up-to-date" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            discarded=$(git rev-list --count origin/main..HEAD)
+
+            # Point the branch at main. --force-with-lease refuses if
+            # someone pushed to the branch since we fetched it.
+            git push --force-with-lease="$TARGET:$OLD" origin "origin/main:refs/heads/$TARGET"
+
+            {
+              echo "### nuclear: $TARGET"
+              echo
+              echo "\`$TARGET\` reset from \`${OLD::7}\` to main @ \`$MAIN_SHA\`."
+              echo "$discarded commit(s) that were only on \`$TARGET\` were discarded."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::$TARGET was reset to main, discarding $discarded commit(s)."
+            echo "result=merged" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           if git merge-base --is-ancestor origin/main HEAD; then
             echo "$TARGET already contains main, nothing to do."
