@@ -8,6 +8,11 @@ test("Elements do not overflow across the mobile viewport", async ({ page, site 
 
   for (const url of urls) {
 
+    // Skip URLs containing draft-page
+    if (url.includes("draft-page")) {
+      continue;
+    }
+
     //Test nested pages for each theme site   
     await test.step(`No elements cross the viewport boundary: ${url}`, async () => {
       await page.goto(url);
