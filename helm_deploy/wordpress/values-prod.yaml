@@ -144,6 +144,8 @@ ingress:
       certName: swoti-cert
     - name: seewhatsontheinside.co.uk
       certName: swoti-uk-cert
+    - name: service-standard.justice.gov.uk
+      certName: servicestandard-cert
     - name: showcase.websitebuilder.service.justice.gov.uk
       certName: websitebuilder-showcase-cert
     - name: sifocc.org
@@ -230,6 +232,8 @@ ingress:
       certName: swoti-www-cert
     - name: www.seewhatsontheinside.co.uk
       certName: swoti-uk-www-cert
+    - name: www.service-standard.justice.gov.uk
+      certName: servicestandard-www-cert
     - name: www.sifocc.org
       certName: sifocc-www-cert
     - name: www.victimandwitnessinformation.org.uk
