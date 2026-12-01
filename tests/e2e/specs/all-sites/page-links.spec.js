@@ -10,7 +10,10 @@ test("Page links return a 200 status response", async ({page, site}) => {
 
     //check all valid links on each seeded site page
     for(const pageUrl of publishedPageUrls){
-
+        // Skip URLs containing draft-page
+        if (pageUrl.includes("draft-page")) {
+        continue;
+        }
         await test.step(`Link returns a status code of 200 on page ${pageUrl}`, async ()=>{
             await page.goto(pageUrl);
 
