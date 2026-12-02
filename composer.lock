@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d29d1b5f562ca10dcc885f7f74080abd",
+    "content-hash": "2518c035cc45b50005bf2b0d3f99b569",
     "packages": [
         {
             "name": "alphagov/notifications-php-client",
@@ -314,16 +314,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.409.1",
+            "version": "3.411.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "ddc528aa4c2d82a41eeaac106fa15291aa2a1666"
+                "reference": "7da2589f6e396740dd6528110f8bced4e6db4707"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/ddc528aa4c2d82a41eeaac106fa15291aa2a1666",
-                "reference": "ddc528aa4c2d82a41eeaac106fa15291aa2a1666",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/7da2589f6e396740dd6528110f8bced4e6db4707",
+                "reference": "7da2589f6e396740dd6528110f8bced4e6db4707",
                 "shasum": ""
             },
             "require": {
@@ -405,9 +405,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.409.1"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.411.0"
             },
-            "time": "2026-11-30T06:18:38+00:00"
+            "time": "2026-12-01T15:20:45+00:00"
         },
         {
             "name": "clue/stream-filter",
@@ -774,16 +774,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.0",
+            "version": "7.17.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654"
+                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/f61ba5ea0a55032a55ddbb72cab7d307c1043654",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
+                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
                 "shasum": ""
             },
             "require": {
@@ -882,7 +882,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.2"
             },
             "funding": [
                 {
@@ -898,7 +898,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T16:49:11+00:00"
+            "time": "2026-12-01T23:28:22+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -1260,25 +1260,12 @@
         },
         {
             "name": "ministryofjustice/hale",
-            "version": "4.36.3",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ministryofjustice/hale.git",
-                "reference": "f3cba6bc535dc40a75303cc321cebfbae06397af"
-            },
+            "version": "4.37.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/hale/zipball/f3cba6bc535dc40a75303cc321cebfbae06397af",
-                "reference": "f3cba6bc535dc40a75303cc321cebfbae06397af",
-                "shasum": ""
+                "url": "https://github.com/ministryofjustice/hale/releases/download/4.37.0/hale-4.37.0.zip"
             },
-            "type": "wordpress-theme",
-            "description": "Hale theme",
-            "support": {
-                "source": "https://github.com/ministryofjustice/hale/tree/4.36.3",
-                "issues": "https://github.com/ministryofjustice/hale/issues"
-            },
-            "time": "2026-11-12T08:36:39+00:00"
+            "type": "wordpress-theme"
         },
         {
             "name": "ministryofjustice/hale-components",
@@ -1376,25 +1363,26 @@
         },
         {
             "name": "ministryofjustice/ppo",
-            "version": "dev-remove-ajax",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ministryofjustice/ppo.git",
-                "reference": "42650c13013bd16e9984f4e4f5718bcdf38ef67b"
+                "reference": "06573230d58f7f916be5752e219ebaba693c6d39"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/ppo/zipball/42650c13013bd16e9984f4e4f5718bcdf38ef67b",
-                "reference": "42650c13013bd16e9984f4e4f5718bcdf38ef67b",
+                "url": "https://api.github.com/repos/ministryofjustice/ppo/zipball/06573230d58f7f916be5752e219ebaba693c6d39",
+                "reference": "06573230d58f7f916be5752e219ebaba693c6d39",
                 "shasum": ""
             },
+            "default-branch": true,
             "type": "wordpress-theme",
             "description": "Prisons and Probation Ombudsman",
             "support": {
-                "source": "https://github.com/ministryofjustice/ppo/tree/remove-ajax",
+                "source": "https://github.com/ministryofjustice/ppo/tree/main",
                 "issues": "https://github.com/ministryofjustice/ppo/issues"
             },
-            "time": "2026-11-30T08:15:31+00:00"
+            "time": "2026-12-01T14:39:37+00:00"
         },
         {
             "name": "ministryofjustice/website-builder-block-restrictions",
@@ -1470,43 +1458,15 @@
         },
         {
             "name": "ministryofjustice/wp-moj-blocks",
-            "version": "4.3.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ministryofjustice/wp-moj-blocks.git",
-                "reference": "dbf6a8b3deefb0a8662cce10a2680a1bd16b562c"
-            },
+            "version": "4.4.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/wp-moj-blocks/zipball/dbf6a8b3deefb0a8662cce10a2680a1bd16b562c",
-                "reference": "dbf6a8b3deefb0a8662cce10a2680a1bd16b562c",
-                "shasum": ""
+                "url": "https://github.com/ministryofjustice/wp-moj-blocks/releases/download/4.4.0/wp-moj-blocks-4.4.0.zip"
             },
-            "require-dev": {
-                "composer/composer": "*",
-                "squizlabs/php_codesniffer": "*"
+            "require": {
+                "composer/installers": "^2.0"
             },
-            "type": "wordpress-plugin",
-            "scripts": {
-                "phpcs-config-set": [
-                    "phpcs --config-set ignore_warnings_on_exit 1 && phpcs --config-set installed_paths vendor/squizlabs/php_codesniffer/src/Standards"
-                ],
-                "phpcs": [
-                    "phpcs --extensions=php --ignore=*/vendor/* --standard=PSR12 ."
-                ],
-                "phpcbf": [
-                    "phpcbf --extensions=php --ignore=*/vendor/* --standard=PSR12 ."
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "description": "WP plugin that adds addtional blocks.",
-            "support": {
-                "source": "https://github.com/ministryofjustice/wp-moj-blocks/tree/4.3.1",
-                "issues": "https://github.com/ministryofjustice/wp-moj-blocks/issues"
-            },
-            "time": "2026-11-11T13:40:34+00:00"
+            "type": "wordpress-plugin"
         },
         {
             "name": "ministryofjustice/wp-s3-uploads",
@@ -4622,15 +4582,15 @@
         },
         {
             "name": "wpackagist-plugin/display-a-meta-field-as-block",
-            "version": "1.6.2",
+            "version": "1.6.3",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/display-a-meta-field-as-block/",
-                "reference": "tags/1.6.2"
+                "reference": "tags/1.6.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/display-a-meta-field-as-block.1.6.2.zip"
+                "url": "https://downloads.wordpress.org/plugin/display-a-meta-field-as-block.1.6.3.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
@@ -4658,15 +4618,15 @@
         },
         {
             "name": "wpackagist-plugin/microsoft-clarity",
-            "version": "0.10.38",
+            "version": "0.10.39",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/microsoft-clarity/",
-                "reference": "tags/0.10.38"
+                "reference": "tags/0.10.39"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/microsoft-clarity.0.10.38.zip"
+                "url": "https://downloads.wordpress.org/plugin/microsoft-clarity.0.10.39.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
