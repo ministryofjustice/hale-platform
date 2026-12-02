@@ -55,10 +55,6 @@
     },
     {
       "type": "vcs",
-      "url": "https://github.com/ministryofjustice/hale.git"
-    },
-    {
-      "type": "vcs",
       "url": "https://github.com/ministryofjustice/ppo.git"
     },
     {
@@ -75,11 +71,19 @@
     },
     {
       "type": "vcs",
-      "url": "https://github.com/ministryofjustice/wp-moj-blocks.git"
+      "url": "https://github.com/ministryofjustice/wp-s3-uploads.git"
     },
     {
-      "type": "vcs",
-      "url": "https://github.com/ministryofjustice/wp-s3-uploads.git"
+      "type": "package",
+      "package": {
+        "name": "ministryofjustice/hale",
+        "version": "4.37.0",
+        "type": "wordpress-theme",
+        "dist": {
+          "type": "zip",
+          "url": "https://github.com/ministryofjustice/hale/releases/download/4.37.0/hale-4.37.0.zip"
+        }
+      }
     },
     {
       "type": "package",
@@ -108,6 +112,21 @@
         }
       }
     },
+    {
+      "type": "package",
+      "package": {
+        "name": "ministryofjustice/wp-moj-blocks",
+        "version": "4.4.0",
+        "type": "wordpress-plugin",
+        "dist": {
+          "url": "https://github.com/ministryofjustice/wp-moj-blocks/releases/download/4.4.0/wp-moj-blocks-4.4.0.zip",
+          "type": "zip"
+        },
+        "require": {
+          "composer/installers": "^2.0"
+        }
+      }
+    },   
     {
       "type": "package",
       "package": {
