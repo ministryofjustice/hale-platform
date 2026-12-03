@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "86129a3406ba6f285c661be0b0c7f6c5",
+    "content-hash": "59a77f748b1cdc65cb5abaac56d30160",
     "packages": [
         {
             "name": "alphagov/notifications-php-client",
@@ -1441,10 +1441,10 @@
         },
         {
             "name": "ministryofjustice/website-builder-blocks",
-            "version": "dev-preview-icons-b0f64f1",
+            "version": "dev-preview-icons-c2025e6",
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/ministryofjustice/website-builder-blocks/releases/download/preview-icons-b0f64f1/website-builder-blocks-preview-icons-b0f64f1.zip"
+                "url": "https://github.com/ministryofjustice/website-builder-blocks/releases/download/preview-icons-c2025e6/website-builder-blocks-preview-icons-c2025e6.zip"
             },
             "require": {
                 "composer/installers": "^2.0"
