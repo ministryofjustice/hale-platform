@@ -97,10 +97,10 @@
       "type": "package",
       "package": {
         "name": "ministryofjustice/website-builder-blocks",
-        "version": "dev-preview-icons-c2025e6",
+        "version": "dev-preview-icons-40b7843",
         "type": "wordpress-plugin",
         "dist": {
-          "url": "https://github.com/ministryofjustice/website-builder-blocks/releases/download/preview-icons-c2025e6/website-builder-blocks-preview-icons-c2025e6.zip",
+          "url": "https://github.com/ministryofjustice/website-builder-blocks/releases/download/preview-icons-40b7843/website-builder-blocks-preview-icons-40b7843.zip",
           "type": "zip"
         },
         "require": {
@@ -134,7 +134,7 @@
     "ministryofjustice/hale-showcase": "1.1.11",
     "ministryofjustice/ppo": "dev-main",
     "ministryofjustice/website-builder-block-restrictions": "1.0.0",
-    "ministryofjustice/website-builder-blocks": "dev-preview-icons-c2025e6",
+    "ministryofjustice/website-builder-blocks": "dev-preview-icons-40b7843",
     "ministryofjustice/wp-gov-uk-notify": "1.0.4",
     "ministryofjustice/wp-moj-blocks": "4.3.1",
     "ministryofjustice/wp-s3-uploads": "2.0.1",
