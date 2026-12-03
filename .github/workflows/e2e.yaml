@@ -1,10 +1,9 @@
 name: End-to-end tests
 
-# Builds the test stack images, then runs the Playwright suite against a
-# throwaway multisite (docker-compose.test.yml). Run by hand for now; whether it
-# becomes a required check on pull requests is still to be decided. See
-# tests/e2e/README.md.
 on:
+  pull_request:
+    branches: [ main ]
+  # Run by hand on any branch: Actions > End-to-end tests > Run workflow.
   workflow_dispatch:
 
 # The token is written to Composer's config, where package scripts can read it.
