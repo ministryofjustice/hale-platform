@@ -19,6 +19,10 @@ const PHP_OUTPUT = [
   { name: "phpinfo() output", pattern: /<title>PHP [^<]* - phpinfo\(\)<\/title>|<h1 class="p">PHP Version / },
 ];
 
+// The 404 template is one of the pages checked, and a draft page answers with it
+// too. The browser logs a console error for each 404, so those are expected.
+test.use({ ignoreConsoleErrors: true });
+
 // Templates the seeded content does not reach.
 const OTHER_PATHS = ["?s=e2e", "e2e-page-that-does-not-exist/"];
 
