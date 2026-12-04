@@ -5,6 +5,14 @@
 require WPMU_PLUGIN_DIR .'/wp-gov-uk-notify/wp-gov-uk-notify.php';
 require WPMU_PLUGIN_DIR .'/hale-components/hale-components.php';
 
+add_filter(
+    'wp_client_side_media_processing_enabled',
+    static function (bool $enabled): bool {
+        return getenv('WP_CLIENT_SIDE_MEDIA_PROCESSING') === 'true';
+    },
+    20
+);
+
 # Turn off s3 upload plugin in the local environment
 # so it doesn't rewrite media urls to an s3 address
 

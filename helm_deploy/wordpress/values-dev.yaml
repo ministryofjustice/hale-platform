@@ -6,6 +6,7 @@ domain: dev.websitebuilder.service.justice.gov.uk
 
 configmap:
   envtype: dev
+  wpclientsidemediaprocessing: "true"
 
 ## Two pods, the same shape as the other environments.
 replicaCount: 2
