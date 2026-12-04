@@ -213,6 +213,7 @@ configmap:
   envtype: ""
   s3useprofile: "true"
   sentrydns: ""
+  wpclientsidemediaprocessing: "false"
   firewall:
     enabled: "true"
   # Full-page cache (OpenResty + Redis). On by default; override per
