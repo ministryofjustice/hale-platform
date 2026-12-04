@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "78525a9b9940c4e318d53b215ac623bd",
+    "content-hash": "963170ffaf76b30145a3e317ed1793b4",
     "packages": [
         {
             "name": "alphagov/notifications-php-client",
@@ -314,16 +314,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.411.0",
+            "version": "3.411.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "7da2589f6e396740dd6528110f8bced4e6db4707"
+                "reference": "78e62e72b3863f6fde996d63a21c6c8aa3e405ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/7da2589f6e396740dd6528110f8bced4e6db4707",
-                "reference": "7da2589f6e396740dd6528110f8bced4e6db4707",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/78e62e72b3863f6fde996d63a21c6c8aa3e405ba",
+                "reference": "78e62e72b3863f6fde996d63a21c6c8aa3e405ba",
                 "shasum": ""
             },
             "require": {
@@ -405,9 +405,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.411.0"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.411.1"
             },
-            "time": "2026-12-01T15:20:45+00:00"
+            "time": "2026-12-02T16:21:07+00:00"
         },
         {
             "name": "clue/stream-filter",
@@ -1269,16 +1269,16 @@
         },
         {
             "name": "ministryofjustice/hale-components",
-            "version": "1.22.5",
+            "version": "1.22.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ministryofjustice/hale-components.git",
-                "reference": "36710b2ee4a6195fb547af8a3416f40caea08885"
+                "reference": "b73a682437d959f2c34323616991ad01fb78c7d8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/hale-components/zipball/36710b2ee4a6195fb547af8a3416f40caea08885",
-                "reference": "36710b2ee4a6195fb547af8a3416f40caea08885",
+                "url": "https://api.github.com/repos/ministryofjustice/hale-components/zipball/b73a682437d959f2c34323616991ad01fb78c7d8",
+                "reference": "b73a682437d959f2c34323616991ad01fb78c7d8",
                 "shasum": ""
             },
             "require": {
@@ -1290,10 +1290,10 @@
                 "wordpress"
             ],
             "support": {
-                "source": "https://github.com/ministryofjustice/hale-components/tree/1.22.5",
+                "source": "https://github.com/ministryofjustice/hale-components/tree/1.22.6",
                 "issues": "https://github.com/ministryofjustice/hale-components/issues"
             },
-            "time": "2026-11-11T13:38:47+00:00"
+            "time": "2026-12-03T11:45:26+00:00"
         },
         {
             "name": "ministryofjustice/hale-dash",
@@ -1341,25 +1341,25 @@
         },
         {
             "name": "ministryofjustice/justice",
-            "version": "11.1.6",
+            "version": "11.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ministryofjustice/justice.git",
-                "reference": "dd27fb5eeebfd25c04e933756411afab8a15c5d0"
+                "reference": "b5ab7881988c90ab7c630ad39f8cfeb609fd6848"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/justice/zipball/dd27fb5eeebfd25c04e933756411afab8a15c5d0",
-                "reference": "dd27fb5eeebfd25c04e933756411afab8a15c5d0",
+                "url": "https://api.github.com/repos/ministryofjustice/justice/zipball/b5ab7881988c90ab7c630ad39f8cfeb609fd6848",
+                "reference": "b5ab7881988c90ab7c630ad39f8cfeb609fd6848",
                 "shasum": ""
             },
             "type": "wordpress-theme",
             "description": "Justice GovUK theme",
             "support": {
-                "source": "https://github.com/ministryofjustice/justice/tree/11.1.6",
+                "source": "https://github.com/ministryofjustice/justice/tree/11.1.7",
                 "issues": "https://github.com/ministryofjustice/justice/issues"
             },
-            "time": "2026-10-16T14:23:34+00:00"
+            "time": "2026-11-06T09:41:12+00:00"
         },
         {
             "name": "ministryofjustice/ppo",
@@ -4600,15 +4600,15 @@
         },
         {
             "name": "wpackagist-plugin/ewww-image-optimizer",
-            "version": "8.9.2",
+            "version": "8.9.3",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/ewww-image-optimizer/",
-                "reference": "tags/8.9.2"
+                "reference": "tags/8.9.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/ewww-image-optimizer.8.9.2.zip"
+                "url": "https://downloads.wordpress.org/plugin/ewww-image-optimizer.8.9.3.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
@@ -4618,15 +4618,15 @@
         },
         {
             "name": "wpackagist-plugin/microsoft-clarity",
-            "version": "0.10.39",
+            "version": "0.10.40",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/microsoft-clarity/",
-                "reference": "tags/0.10.39"
+                "reference": "tags/0.10.40"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/microsoft-clarity.0.10.39.zip"
+                "url": "https://downloads.wordpress.org/plugin/microsoft-clarity.0.10.40.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
@@ -4672,15 +4672,15 @@
         },
         {
             "name": "wpackagist-plugin/remove-category-url",
-            "version": "1.2.6",
+            "version": "1.2.7",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/remove-category-url/",
-                "reference": "tags/1.2.6"
+                "reference": "tags/1.2.7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/remove-category-url.1.2.6.zip"
+                "url": "https://downloads.wordpress.org/plugin/remove-category-url.1.2.7.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
