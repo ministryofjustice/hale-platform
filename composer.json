@@ -55,10 +55,6 @@
     },
     {
       "type": "vcs",
-      "url": "https://github.com/ministryofjustice/hale.git"
-    },
-    {
-      "type": "vcs",
       "url": "https://github.com/ministryofjustice/ppo.git"
     },
     {
@@ -75,21 +71,29 @@
     },
     {
       "type": "vcs",
-      "url": "https://github.com/ministryofjustice/wp-moj-blocks.git"
-    },
-    {
-      "type": "vcs",
       "url": "https://github.com/ministryofjustice/wp-s3-uploads.git"
     },
     {
       "type": "package",
       "package": {
-        "name": "ministryofjustice/govwind",
-        "version": "1.3.1",
+        "name": "ministryofjustice/hale",
+        "version": "4.37.0",
         "type": "wordpress-theme",
         "dist": {
           "type": "zip",
-          "url": "https://github.com/ministryofjustice/govwind/releases/download/1.3.1/govwind-1.3.1.zip"
+          "url": "https://github.com/ministryofjustice/hale/releases/download/4.37.0/hale-4.37.0.zip"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "ministryofjustice/govwind",
+        "version": "1.3.2",
+        "type": "wordpress-theme",
+        "dist": {
+          "type": "zip",
+          "url": "https://github.com/ministryofjustice/govwind/releases/download/1.3.2/govwind-1.3.2.zip"
         }
       }
     },
@@ -111,6 +115,21 @@
     {
       "type": "package",
       "package": {
+        "name": "ministryofjustice/wp-moj-blocks",
+        "version": "4.4.0",
+        "type": "wordpress-plugin",
+        "dist": {
+          "url": "https://github.com/ministryofjustice/wp-moj-blocks/releases/download/4.4.0/wp-moj-blocks-4.4.0.zip",
+          "type": "zip"
+        },
+        "require": {
+          "composer/installers": "^2.0"
+        }
+      }
+    },   
+    {
+      "type": "package",
+      "package": {
         "name": "relevanssi/relevanssi-premium",
         "version": "2.29.0",
         "type": "wordpress-plugin",
@@ -126,9 +145,9 @@
     "auth0/wordpress": "6.0.0-beta.1",
     "composer/installers": "^v2.0",
     "ministryofjustice/cookie-compliance": "1.3.7",
-    "ministryofjustice/govwind": "1.3.1",
+    "ministryofjustice/govwind": "1.3.2",
     "ministryofjustice/justice": "11.1.7",
-    "ministryofjustice/hale": "4.36.3",
+    "ministryofjustice/hale": "4.37.0",
     "ministryofjustice/hale-components": "1.22.6",
     "ministryofjustice/hale-dash": "2.5.2",
     "ministryofjustice/hale-showcase": "1.1.11",
@@ -136,7 +155,7 @@
     "ministryofjustice/website-builder-block-restrictions": "1.0.0",
     "ministryofjustice/website-builder-blocks": "2.3.16",
     "ministryofjustice/wp-gov-uk-notify": "1.0.4",
-    "ministryofjustice/wp-moj-blocks": "4.3.1",
+    "ministryofjustice/wp-moj-blocks": "4.4.0",
     "ministryofjustice/wp-s3-uploads": "2.0.1",
     "oscarotero/env": "^1.0",
     "php": ">=8.2",

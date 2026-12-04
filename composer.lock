@@ -1251,34 +1251,21 @@
         },
         {
             "name": "ministryofjustice/govwind",
-            "version": "1.3.1",
+            "version": "1.3.2",
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/ministryofjustice/govwind/releases/download/1.3.1/govwind-1.3.1.zip"
+                "url": "https://github.com/ministryofjustice/govwind/releases/download/1.3.2/govwind-1.3.2.zip"
             },
             "type": "wordpress-theme"
         },
         {
             "name": "ministryofjustice/hale",
-            "version": "4.36.3",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ministryofjustice/hale.git",
-                "reference": "f3cba6bc535dc40a75303cc321cebfbae06397af"
-            },
+            "version": "4.37.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/hale/zipball/f3cba6bc535dc40a75303cc321cebfbae06397af",
-                "reference": "f3cba6bc535dc40a75303cc321cebfbae06397af",
-                "shasum": ""
+                "url": "https://github.com/ministryofjustice/hale/releases/download/4.37.0/hale-4.37.0.zip"
             },
-            "type": "wordpress-theme",
-            "description": "Hale theme",
-            "support": {
-                "source": "https://github.com/ministryofjustice/hale/tree/4.36.3",
-                "issues": "https://github.com/ministryofjustice/hale/issues"
-            },
-            "time": "2026-11-12T08:36:39+00:00"
+            "type": "wordpress-theme"
         },
         {
             "name": "ministryofjustice/hale-components",
@@ -1471,43 +1458,15 @@
         },
         {
             "name": "ministryofjustice/wp-moj-blocks",
-            "version": "4.3.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ministryofjustice/wp-moj-blocks.git",
-                "reference": "dbf6a8b3deefb0a8662cce10a2680a1bd16b562c"
-            },
+            "version": "4.4.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/wp-moj-blocks/zipball/dbf6a8b3deefb0a8662cce10a2680a1bd16b562c",
-                "reference": "dbf6a8b3deefb0a8662cce10a2680a1bd16b562c",
-                "shasum": ""
+                "url": "https://github.com/ministryofjustice/wp-moj-blocks/releases/download/4.4.0/wp-moj-blocks-4.4.0.zip"
             },
-            "require-dev": {
-                "composer/composer": "*",
-                "squizlabs/php_codesniffer": "*"
+            "require": {
+                "composer/installers": "^2.0"
             },
-            "type": "wordpress-plugin",
-            "scripts": {
-                "phpcs-config-set": [
-                    "phpcs --config-set ignore_warnings_on_exit 1 && phpcs --config-set installed_paths vendor/squizlabs/php_codesniffer/src/Standards"
-                ],
-                "phpcs": [
-                    "phpcs --extensions=php --ignore=*/vendor/* --standard=PSR12 ."
-                ],
-                "phpcbf": [
-                    "phpcbf --extensions=php --ignore=*/vendor/* --standard=PSR12 ."
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "description": "WP plugin that adds addtional blocks.",
-            "support": {
-                "source": "https://github.com/ministryofjustice/wp-moj-blocks/tree/4.3.1",
-                "issues": "https://github.com/ministryofjustice/wp-moj-blocks/issues"
-            },
-            "time": "2026-11-11T13:40:34+00:00"
+            "type": "wordpress-plugin"
         },
         {
             "name": "ministryofjustice/wp-s3-uploads",
