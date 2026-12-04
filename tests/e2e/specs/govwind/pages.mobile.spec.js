@@ -101,8 +101,10 @@ test.describe("Govwind mobile tests", () => {
     await expect(subMenuBtn).toBeHidden();
     await expect(subMenuBtn).toHaveAttribute("aria-expanded", "false");
 
-    //Click burger button to open submenu
+    // Open the navigation, then the Get support submenu.
     await burgerBtn.click();
+    await expect(subMenuBtn).toBeVisible();
+    await subMenuBtn.click();
 
     await expect(subMenuBtn).toHaveAttribute("aria-expanded", "true");
 
