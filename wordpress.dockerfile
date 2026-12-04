@@ -689,6 +689,7 @@ COPY opt/php/application.php /usr/src/wordpress/wp-content/mu-plugins/applicatio
 COPY opt/php/wpdr-document-upload-dir.php /usr/src/wordpress/wp-content/mu-plugins/wpdr-document-upload-dir.php
 COPY opt/php/search-term-limit.php /usr/src/wordpress/wp-content/mu-plugins/search-term-limit.php
 COPY opt/php/auth0.php /usr/src/wordpress/wp-content/mu-plugins/auth0.php
+COPY opt/php/ewww-api-log.php /usr/src/wordpress/wp-content/mu-plugins/ewww-api-log.php
 COPY opt/php/error-handling.php /usr/src/wordpress/error-handling.php
 COPY opt/php/wp-cron-multisite.php /usr/src/wordpress/wp-cron-multisite.php
 # Health check script for /healthz. Only reachable through nginx's internal
