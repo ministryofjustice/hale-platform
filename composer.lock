@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1d027d5ca292c2c23334c2aba9ce0108",
+    "content-hash": "963170ffaf76b30145a3e317ed1793b4",
     "packages": [
         {
             "name": "alphagov/notifications-php-client",
