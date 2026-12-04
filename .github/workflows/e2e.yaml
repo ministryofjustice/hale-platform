@@ -1,8 +1,8 @@
 name: End-to-end tests
 
 on:
-  pull_request:
-    branches: [ main ]
+  # Called by actions.yaml on pull requests to main.
+  workflow_call:
   # Run by hand on any branch: Actions > End-to-end tests > Run workflow.
   workflow_dispatch:
 
