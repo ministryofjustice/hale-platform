@@ -657,6 +657,20 @@ COPY --from=dictionaries /usr/share/hunspell /usr/share/hunspell
 # the wp-cron.php run.
 ENV LANG=C.UTF-8
 
+# ImageMagick limits, for Imagick in PHP. ImageMagick allocates outside PHP, so
+# memory_limit does not bound it, and by default it sizes itself from the
+# node's RAM rather than the container's limit. One 122MP upload got the
+# container OOM-killed.
+#
+# EWWW resizes image uploads to at most 2560x2560 px (its network setting), so
+# the full-size pixels are only read once, to make that copy. Past these limits
+# they go to temporary files in /tmp: slower (~80s for that upload), but the
+# container stays up. An image too big for all three (over ~1 gigapixel) is
+# not resized and gets no sub-sizes.
+ENV MAGICK_MEMORY_LIMIT=256MiB \
+    MAGICK_MAP_LIMIT=512MiB \
+    MAGICK_DISK_LIMIT=4GiB
+
 # WordPress core patch from the builder stage: PATCH_WORDPRESS_VERSION's
 # wp-admin, wp-includes and top-level files, over the DHI image's core. The
 # folder is empty when PATCH_WORDPRESS_VERSION is empty, and this COPY then
