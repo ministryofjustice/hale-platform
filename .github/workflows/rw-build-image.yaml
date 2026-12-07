@@ -184,7 +184,7 @@ jobs:
 
       - name: Run NPM (parallel builds)
         run: |
-          for theme in hale-dash hale-showcase ppo justice; do
+          for theme in ppo; do
             (
               cd ./wordpress/wp-content/themes/$theme
               if [ -f package-lock.json ]; then
