@@ -47,19 +47,7 @@
     },
     {
       "type": "vcs",
-      "url": "https://github.com/ministryofjustice/hale-dash.git"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/ministryofjustice/hale-showcase.git"
-    },
-    {
-      "type": "vcs",
       "url": "https://github.com/ministryofjustice/ppo.git"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/ministryofjustice/justice.git"
     },
     {
       "type": "vcs",
@@ -88,12 +76,48 @@
     {
       "type": "package",
       "package": {
+        "name": "ministryofjustice/hale-dash",
+        "version": "2.6.0",
+        "type": "wordpress-theme",
+        "dist": {
+          "type": "zip",
+          "url": "https://github.com/ministryofjustice/hale-dash/releases/download/2.6.0/hale-dash-2.6.0.zip"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "ministryofjustice/hale-showcase",
+        "version": "1.2.0",
+        "type": "wordpress-theme",
+        "dist": {
+          "type": "zip",
+          "url": "https://github.com/ministryofjustice/hale-showcase/releases/download/1.2.0/hale-showcase-1.2.0.zip"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
         "name": "ministryofjustice/govwind",
         "version": "1.3.2",
         "type": "wordpress-theme",
         "dist": {
           "type": "zip",
           "url": "https://github.com/ministryofjustice/govwind/releases/download/1.3.2/govwind-1.3.2.zip"
+        }
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "ministryofjustice/justice",
+        "version": "11.2.0",
+        "type": "wordpress-theme",
+        "dist": {
+          "type": "zip",
+          "url": "https://github.com/ministryofjustice/justice/releases/download/11.2.0/justice-11.2.0.zip"
         }
       }
     },
@@ -146,11 +170,11 @@
     "composer/installers": "^v2.0",
     "ministryofjustice/cookie-compliance": "1.3.7",
     "ministryofjustice/govwind": "1.3.2",
-    "ministryofjustice/justice": "11.1.7",
+    "ministryofjustice/justice": "11.2.0",
     "ministryofjustice/hale": "4.37.0",
     "ministryofjustice/hale-components": "1.22.6",
-    "ministryofjustice/hale-dash": "2.5.2",
-    "ministryofjustice/hale-showcase": "1.1.11",
+    "ministryofjustice/hale-dash": "2.6.0",
+    "ministryofjustice/hale-showcase": "1.2.0",
     "ministryofjustice/ppo": "dev-main",
     "ministryofjustice/website-builder-block-restrictions": "1.0.0",
     "ministryofjustice/website-builder-blocks": "2.3.16",
