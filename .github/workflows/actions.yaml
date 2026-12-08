@@ -16,3 +16,8 @@ jobs:
   Branch-checks:
     if: github.base_ref == 'main'
     uses: ./.github/workflows/branch_protection.yaml
+
+  E2E:
+    if: github.base_ref == 'main'
+    uses: ./.github/workflows/e2e.yaml
+    secrets: inherit

@@ -49,6 +49,7 @@ test.describe("Govwind mobile tests", () => {
       }),
     ).toBeVisible();
   });
+
   test("mobile nav menu closes", async ({ page }) => {
     const mobileNav = page.locator("header nav.wb-md-mobile-only");
 
@@ -78,18 +79,31 @@ test.describe("Govwind mobile tests", () => {
   test("Get support opens its submenu", async ({ page }) => {
     const mobileNav = page.getByRole("banner").locator("nav.wb-md-mobile-only");
 
-    await mobileNav.getByRole("button", { name: "Open Menu" }).click();
-
-    const subMenuBtn = mobileNav.getByRole("button", {
-      name: "Get support submenu",
+    const burgerBtn = mobileNav.getByRole("button", {
+      name: "Open menu",
       exact: true,
     });
 
+    //using getByRole does not include hidden elements  by default, 
+    // to test the initial state of the aria-expanded attribute of the 
+    // submenu button even add includeHidden: true in the options for it to be located
+    const subMenuBtn = mobileNav.getByRole("button", {
+    name: "Get support submenu",
+    exact: true,
+    includeHidden: true,
+    });
+
+    await expect(burgerBtn).toHaveCount(1);
+    await expect(burgerBtn).toBeVisible();
+    await expect(burgerBtn).toHaveAttribute("aria-expanded", "false");
+
     await expect(subMenuBtn).toHaveCount(1);
-    await expect(subMenuBtn).toBeVisible();
+    await expect(subMenuBtn).toBeHidden();
     await expect(subMenuBtn).toHaveAttribute("aria-expanded", "false");
 
-    //open submenu
+    // Open the navigation, then the Get support submenu.
+    await burgerBtn.click();
+    await expect(subMenuBtn).toBeVisible();
     await subMenuBtn.click();
 
     await expect(subMenuBtn).toHaveAttribute("aria-expanded", "true");
@@ -101,6 +115,7 @@ test.describe("Govwind mobile tests", () => {
     await expect(subLink).toHaveCount(1);
     await expect(subLink).toBeVisible();
 
+    //Click the sub link to navigate to its page
     await subLink.click();
 
     await expect(page).toHaveURL(

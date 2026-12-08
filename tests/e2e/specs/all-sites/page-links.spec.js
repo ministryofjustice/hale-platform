@@ -2,15 +2,23 @@ const { test, expect } = require("../../support/test");
 const { getSitePageUrls } = require("../../support/page-urls");
 
 test("Page links return a 200 status response", async ({page, site}) => {
+    //one test covers every page on the site, so allow longer than the default 30s
+    test.setTimeout(60_000);
 
     const pageUrls = getSitePageUrls(site);
 
     //remove draft pages from the list of page URLs
     const publishedPageUrls = pageUrls.filter((url) => !url.includes('/draft-page/'));
 
+    //links already checked on an earlier page, such as those in the menu and footer
+    const checked = new Set();
+
     //check all valid links on each seeded site page
     for(const pageUrl of publishedPageUrls){
-
+        // Skip URLs containing draft-page
+        if (pageUrl.includes("draft-page")) {
+        continue;
+        }
         await test.step(`Link returns a status code of 200 on page ${pageUrl}`, async ()=>{
             await page.goto(pageUrl);
 
@@ -51,8 +59,9 @@ test("Page links return a 200 status response", async ({page, site}) => {
                 return new URL(link).origin === siteOrigin;
             })
            
-            //remove any repeated links
-            const validHrefs = [...new Set(internalLinks)]
+            //remove any repeated links, on this page or an earlier one
+            const validHrefs = [...new Set(internalLinks)].filter((url) => !checked.has(url));
+            validHrefs.forEach((url) => checked.add(url));
         
 
             //loop through all the valid page urls

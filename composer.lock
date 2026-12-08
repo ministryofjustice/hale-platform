@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e978fee22215f4f6f218e761d45d8d41",
+    "content-hash": "9d33916ca4d3bde6bfa5116844797563",
     "packages": [
         {
             "name": "alphagov/notifications-php-client",
@@ -1269,16 +1269,16 @@
         },
         {
             "name": "ministryofjustice/hale-components",
-            "version": "1.22.5",
+            "version": "1.22.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ministryofjustice/hale-components.git",
-                "reference": "36710b2ee4a6195fb547af8a3416f40caea08885"
+                "reference": "b73a682437d959f2c34323616991ad01fb78c7d8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/hale-components/zipball/36710b2ee4a6195fb547af8a3416f40caea08885",
-                "reference": "36710b2ee4a6195fb547af8a3416f40caea08885",
+                "url": "https://api.github.com/repos/ministryofjustice/hale-components/zipball/b73a682437d959f2c34323616991ad01fb78c7d8",
+                "reference": "b73a682437d959f2c34323616991ad01fb78c7d8",
                 "shasum": ""
             },
             "require": {
@@ -1290,10 +1290,10 @@
                 "wordpress"
             ],
             "support": {
-                "source": "https://github.com/ministryofjustice/hale-components/tree/1.22.5",
+                "source": "https://github.com/ministryofjustice/hale-components/tree/1.22.6",
                 "issues": "https://github.com/ministryofjustice/hale-components/issues"
             },
-            "time": "2026-11-11T13:38:47+00:00"
+            "time": "2026-12-03T11:45:26+00:00"
         },
         {
             "name": "ministryofjustice/hale-dash",
