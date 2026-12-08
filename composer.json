@@ -39,10 +39,6 @@
     },
     {
       "type": "vcs",
-      "url": "https://github.com/ministryofjustice/cookie-compliance.git"
-    },
-    {
-      "type": "vcs",
       "url": "https://github.com/ministryofjustice/hale-components.git"
     },
     {
