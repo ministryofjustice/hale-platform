@@ -61,11 +61,11 @@
       "type": "package",
       "package": {
         "name": "ministryofjustice/hale",
-        "version": "4.37.0",
+        "version": "4.37.1",
         "type": "wordpress-theme",
         "dist": {
           "type": "zip",
-          "url": "https://github.com/ministryofjustice/hale/releases/download/4.37.0/hale-4.37.0.zip"
+          "url": "https://github.com/ministryofjustice/hale/releases/download/4.37.1/hale-4.37.1.zip"
         }
       }
     },
@@ -182,7 +182,7 @@
     "ministryofjustice/cookie-compliance": "1.3.8",
     "ministryofjustice/govwind": "1.3.2",
     "ministryofjustice/justice": "11.2.0",
-    "ministryofjustice/hale": "4.37.0",
+    "ministryofjustice/hale": "4.37.1",
     "ministryofjustice/hale-components": "1.22.6",
     "ministryofjustice/hale-dash": "2.6.0",
     "ministryofjustice/hale-showcase": "1.2.0",
