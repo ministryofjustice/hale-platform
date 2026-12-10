@@ -6,7 +6,7 @@ metadata:
   annotations:
     external-dns.alpha.kubernetes.io/set-identifier: {{ .Values.ingress.metadata.annotations.setidentifier }}
     external-dns.alpha.kubernetes.io/aws-weight: "100"
-    nginx.ingress.kubernetes.io/proxy-body-size: "32m"
+    nginx.ingress.kubernetes.io/proxy-body-size: "512m"
     nginx.ingress.kubernetes.io/enable-modsecurity: "true"
     nginx.ingress.kubernetes.io/modsecurity-snippet: |
       {{- /*
@@ -338,7 +338,7 @@ metadata:
       {{- end }}
       {{- end }}
 spec:
-  ingressClassName: modsec-v2
+  ingressClassName: modsec
   tls:
 {{- if .Values.ingress.defaultHost.certName }}
   - hosts:
