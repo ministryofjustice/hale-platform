@@ -144,7 +144,7 @@ RUN curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors -o /tmp/redis.tgz \
 # library. The hunspell program itself comes from Debian, in the builder stage.
 # Uses the same Alpine version as wptools.dockerfile.
 # ---------------------------------------------------------------------------
-FROM --platform=linux/amd64 alpine:3.24 AS dictionaries
+FROM --platform=linux/amd64 alpine:3.25 AS dictionaries
 
 RUN apk add --no-cache hunspell-en-gb
 
