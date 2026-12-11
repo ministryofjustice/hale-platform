@@ -1312,12 +1312,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ministryofjustice/ppo.git",
-                "reference": "06573230d58f7f916be5752e219ebaba693c6d39"
+                "reference": "38e4686888840cca2297df3863e0387e30cb965c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ministryofjustice/ppo/zipball/06573230d58f7f916be5752e219ebaba693c6d39",
-                "reference": "06573230d58f7f916be5752e219ebaba693c6d39",
+                "url": "https://api.github.com/repos/ministryofjustice/ppo/zipball/38e4686888840cca2297df3863e0387e30cb965c",
+                "reference": "38e4686888840cca2297df3863e0387e30cb965c",
                 "shasum": ""
             },
             "default-branch": true,
@@ -1327,7 +1327,7 @@
                 "source": "https://github.com/ministryofjustice/ppo/tree/main",
                 "issues": "https://github.com/ministryofjustice/ppo/issues"
             },
-            "time": "2026-12-01T14:39:37+00:00"
+            "time": "2026-12-11T10:27:38+00:00"
         },
         {
             "name": "ministryofjustice/website-builder-block-restrictions",
