@@ -444,6 +444,11 @@ COPY --from=dictionaries /usr/share/hunspell /usr/share/hunspell
 # accented word. See wordpress.dockerfile.
 ENV LANG=C.UTF-8
 
+# ImageMagick limits. The same as wordpress.dockerfile, which explains them.
+ENV MAGICK_MEMORY_LIMIT=256MiB \
+    MAGICK_MAP_LIMIT=512MiB \
+    MAGICK_DISK_LIMIT=4GiB
+
 # WordPress core patch from the builder stage, over the DHI image's core. The
 # folder is empty when PATCH_WORDPRESS_VERSION is empty, and this COPY then
 # changes nothing.
