@@ -101,7 +101,7 @@ services:
   # Same job as wpcore-init in docker-compose.yml: the hardened image runs as
   # 65532 and cannot write to a freshly created, root-owned volume.
   wpcore-init:
-    image: alpine:3.24
+    image: alpine:3.25
     user: "0:0"
     command: ["sh", "-c", "chown 65532:65532 /var/www/html && chmod 755 /var/www/html"]
     volumes:
@@ -172,7 +172,7 @@ services:
   # callbacks cover both plugin versions: index.php?auth0=1 for 4.x, the login
   # page for 5.x and later.
   auth0-mock:
-    image: node:24.22.1-alpine3.24
+    image: node:26-alpine3.25
     user: node
     command: ["node", "/auth0-mock.js"]
     init: true

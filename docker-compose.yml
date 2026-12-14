@@ -97,7 +97,7 @@ services:
   # immediately, and is the only thing in the local stack that needs root.
   wpcore-init:
     container_name: wpcore-init
-    image: alpine:3.24
+    image: alpine:3.25
     platform: linux/arm64
     user: "0:0"
     command: ["sh", "-c", "chown 65532:65532 /var/www/html && chmod 755 /var/www/html"]
@@ -146,7 +146,7 @@ services:
     build:
       context: .
       dockerfile: wptools.dockerfile
-      # See the wordpress service: alpine:3.24 is a moving tag too.
+      # See the wordpress service: the alpine base tag is a moving tag too.
       pull: true
     volumes:
       - wpcore:/var/www/html

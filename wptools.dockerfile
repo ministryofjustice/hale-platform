@@ -48,8 +48,8 @@ FROM alpine:3.25
 # Declared before the apk add on purpose. A build arg in scope is part of each
 # RUN's cache key, so changing this value rebuilds the apk layer as well,
 # instead of reusing a cached one with an older php84. A cached layer can
-# outlive the PHP it was built with, as alpine:3.24 itself does not change
-# when Alpine publishes a new php84.
+# outlive the PHP it was built with, as the alpine base tag itself does not
+# change when Alpine publishes a new php84.
 ARG PHP_MIN_VERSION=8.4.27
 
 # mariadb-client provides mysql/mysqldump/mysqlcheck, which is what `wp db`
