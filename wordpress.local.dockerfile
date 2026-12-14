@@ -83,7 +83,7 @@ RUN curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors -o /tmp/redis.tgz \
 # hunspell-en-gb package only has en_GB. The files are plain text, so mixing
 # distributions is safe - see wordpress.dockerfile.
 # ---------------------------------------------------------------------------
-FROM alpine:3.24 AS dictionaries
+FROM alpine:3.25 AS dictionaries
 
 RUN apk add --no-cache hunspell-en-gb
 
