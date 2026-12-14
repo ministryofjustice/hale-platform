@@ -338,7 +338,7 @@ metadata:
       {{- end }}
       {{- end }}
 spec:
-  ingressClassName: modsec-v2
+  ingressClassName: modsec
   tls:
 {{- if .Values.ingress.defaultHost.certName }}
   - hosts:

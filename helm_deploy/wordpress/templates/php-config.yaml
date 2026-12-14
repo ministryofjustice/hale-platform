@@ -11,7 +11,7 @@ data:
     post_max_size = 512M
     max_execution_time = 600
     max_input_time = 600
-    memory_limit = -1
+    memory_limit = 512M
     max_input_vars = 1000
     max_input_nesting_level = 64
     max_multipart_body_parts = 1020
