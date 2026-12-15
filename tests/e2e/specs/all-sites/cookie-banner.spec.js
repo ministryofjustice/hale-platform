@@ -159,7 +159,11 @@ test("Banner displays after clearing cookies", async ({page, context, site})=>{
         secure: true,
         }]);
 
-    //clear all the cookies
+    // Confirm the banner is hidden with saved consent before clearing cookies.
+    await page.reload();
+    await expect(page.locator("#cookie-compliance-banner")).toBeHidden();
+
+    // Clear all the cookies.
     await context.clearCookies();
 
     //reload the page to trigger the banner
