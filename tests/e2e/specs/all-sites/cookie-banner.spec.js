@@ -1,11 +1,3 @@
-/***
- * [1] Test cookie banner is visible to a new user
- * [2] Test view cookies link opens the cookie settings page
- * [3] Test accepting analytics cookies saves consent cookie and hides the banner
- * [4] Test rejecting analytics cookies saves consent cookie and hides the banner
- * [5]
- */
-
 const { test, expect } = require("../../support/test");
 
 test("Cookie banner is displayed on fist visit", async ({ page }) => {
@@ -159,7 +151,13 @@ test("Banner displays after clearing cookies", async ({page, context, site})=>{
 
     //set cookie consent, no need to set the GA cookie since
     // the banner depends on cookie_consent and not the GA cookie
-    await context.addCookies([{ name: "cookie_consent", value: "granted", url: site.url }]);
+    await context.addCookies([{
+        name: "cookie_consent",
+        value: "granted",
+        domain: new URL(site.url).hostname,
+        path: "/",
+        secure: true,
+        }]);
 
     //clear all the cookies
     await context.clearCookies();
@@ -236,7 +234,14 @@ test("Banner appears when the consent cookie has expired", async ({page, context
     
     // Set the consent cookie with an expiration date in the past - yesterday
     const yesterday = Math.floor(Date.now() / 1000) - (24*3600);
-    await context.addCookies([{ name: "cookie_consent", value: "granted", url: site.url, expires: yesterday }]);
+    await context.addCookies([{
+        name: "cookie_consent",
+        value: "granted",
+        domain: new URL(site.url).hostname,
+        path: "/",
+        secure: true,
+        expires: yesterday,
+        }]);
 
     // Navigate to the homepage
     await page.goto("./");
