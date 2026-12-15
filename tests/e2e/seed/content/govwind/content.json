@@ -8,6 +8,11 @@
     "advocate-photo": { "width": 1024, "height": 683 },
     "portrait": { "width": 150, "height": 150, "alt": "Portrait of the Independent Public Advocate" }
   },
+  "options": {
+    "cookie_compliance_settings": {
+      "gtm_code": "GTM-E2ETEST"
+    }
+  },
   "navigations": {
     "header": "navigation-header.html",
     "footer": "navigation-footer.html"

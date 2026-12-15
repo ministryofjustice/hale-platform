@@ -63,6 +63,8 @@ const EXTERNAL_MOCKS = [
   // Avatars: any hash and size.
   { match: ({ host, pathname }) => host === "secure.gravatar.com" && pathname.startsWith("/avatar/"),
     type: "image/gif", body: PIXEL },
+    { match: ({ host, pathname }) => host === "www.googletagmanager.com" && pathname.startsWith("/gtm.js"),
+    type: "application/javascript", body: "" },
 ];
 
 const SPECS_DIR = path.resolve(__dirname, "../specs");

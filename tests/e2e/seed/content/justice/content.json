@@ -1,7 +1,10 @@
 {
   "frontPage": "home",
   "options": {
-    "relevanssi_index_post_types": ["post", "page", "document"]
+    "relevanssi_index_post_types": ["post", "page", "document"],
+    "cookie_compliance_settings": {
+      "gtm_code": "GTM-E2ETEST"
+    }
   },
   "documents": {
     "pd-making-document": { "type": "pdf", "title": "PD Making Document" },
