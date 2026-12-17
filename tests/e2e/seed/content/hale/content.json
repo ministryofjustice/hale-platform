@@ -3,23 +3,38 @@
   "postsPage": "news",
   "menu": ["about-website-builder", "designing-your-site", "user-guides"],
   "options": {
-    "relevanssi_index_post_types": ["post", "page", "inquiry_document"]
+    "relevanssi_index_post_types": ["post", "page", "inquiry_document"],
+    "cookie_compliance_settings": {
+      "gtm_code": "GTM-E2ETEST"
+    }
   },
   "acfPostTypes": [
     {
-      "key": "post_type_e2e_inquiry_document", "title": "Inquiry documents", "post_type": "inquiry_document",
-      "labels": { "name": "Inquiry documents", "singular_name": "Inquiry document" },
+      "key": "post_type_e2e_inquiry_document",
+      "title": "Inquiry documents",
+      "post_type": "inquiry_document",
+      "labels": {
+        "name": "Inquiry documents",
+        "singular_name": "Inquiry document"
+      },
       "taxonomies": ["document_category", "document_type"]
     }
   ],
   "acfTaxonomies": [
     {
-      "key": "taxonomy_e2e_document_category", "title": "Document categories", "taxonomy": "document_category",
+      "key": "taxonomy_e2e_document_category",
+      "title": "Document categories",
+      "taxonomy": "document_category",
       "object_type": ["inquiry_document"],
-      "labels": { "name": "Document categories", "singular_name": "Document Category" }
+      "labels": {
+        "name": "Document categories",
+        "singular_name": "Document Category"
+      }
     },
     {
-      "key": "taxonomy_e2e_document_type", "title": "Document types", "taxonomy": "document_type",
+      "key": "taxonomy_e2e_document_type",
+      "title": "Document types",
+      "taxonomy": "document_type",
       "object_type": ["inquiry_document"],
       "labels": { "name": "Document types", "singular_name": "Document Type" }
     }
