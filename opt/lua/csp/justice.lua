@@ -54,6 +54,7 @@ local BASE = policy.new({
     { "img-src",    "'self'" },
     { "worker-src", "'self'", "blob:" },
     { "object-src", "'none'" },
+    { "frame-ancestors", "'self'" },
 })
 
 -- request: { path = <site-relative path>, cookie = <Cookie header or nil>,

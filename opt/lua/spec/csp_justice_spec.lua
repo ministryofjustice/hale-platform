@@ -58,6 +58,7 @@ describe("justice base policy (public pages, logged out)", function()
         assert.same({ "'self'", CDN, GTM_IMG, GA_IMG }, p:get("img-src"))
         assert.same({ "'self'", "blob:" }, p:get("worker-src"))
         assert.same({ "'none'" }, p:get("object-src"))
+        assert.same({ "'self'" }, p:get("frame-ancestors"))
     end)
 
     it("NEVER allows unsafe-inline scripts on public pages", function()
@@ -182,7 +183,8 @@ describe("justice rendered header values", function()
             "script-src 'self' " .. GTM .. " " .. CDN .. " " .. SNIPPET_HASH .. " " .. SPECULATION .. "; " ..
             "img-src 'self' " .. CDN .. " " .. GTM_IMG .. " " .. GA_IMG .. "; " ..
             "worker-src 'self' blob:; " ..
-            "object-src 'none'",
+            "object-src 'none'; " ..
+            "frame-ancestors 'self'",
             justice.policy({ path = "/", host = WWW }))
     end)
 
@@ -192,7 +194,8 @@ describe("justice rendered header values", function()
             "script-src 'self' " .. GTM .. " " .. CDN .. " 'unsafe-inline'; " ..
             "img-src 'self' " .. CDN .. " " .. GTM_IMG .. " " .. GA_IMG .. "; " ..
             "worker-src 'self' blob:; " ..
-            "object-src 'none'",
+            "object-src 'none'; " ..
+            "frame-ancestors 'self'",
             justice.policy({ path = "/", host = WWW, cookie = LOGGED_IN_COOKIE }))
     end)
 
@@ -202,7 +205,8 @@ describe("justice rendered header values", function()
             "script-src 'self' " .. GTM .. " " .. DEV_CDN .. " " .. SNIPPET_HASH .. " " .. SPECULATION .. "; " ..
             "img-src 'self' " .. DEV_CDN .. " " .. GTM_IMG .. " " .. GA_IMG .. "; " ..
             "worker-src 'self' blob:; " ..
-            "object-src 'none'",
+            "object-src 'none'; " ..
+            "frame-ancestors 'self'",
             justice.policy({ path = "/", host = DEV }))
     end)
 
@@ -212,7 +216,8 @@ describe("justice rendered header values", function()
             "script-src 'self' " .. GTM .. " " .. SNIPPET_HASH .. " " .. SPECULATION .. "; " ..
             "img-src 'self' " .. GTM_IMG .. " " .. GA_IMG .. "; " ..
             "worker-src 'self' blob:; " ..
-            "object-src 'none'",
+            "object-src 'none'; " ..
+            "frame-ancestors 'self'",
             justice.policy({ path = "/", host = LOCAL }))
     end)
 
@@ -222,7 +227,8 @@ describe("justice rendered header values", function()
             "script-src 'self' " .. GTM .. " " .. CDN .. " 'unsafe-inline' 'unsafe-eval'; " ..
             "img-src 'self' " .. CDN .. " " .. GTM_IMG .. " " .. GA_IMG .. " data:; " ..
             "worker-src 'self' blob:; " ..
-            "object-src 'none'",
+            "object-src 'none'; " ..
+            "frame-ancestors 'self'",
             justice.policy({ path = "/wp-admin/index.php", host = WWW, cookie = LOGGED_IN_COOKIE }))
     end)
 end)
