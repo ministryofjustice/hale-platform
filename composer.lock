@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1f5d7cbb0f96eeca634120834e7b8182",
+    "content-hash": "8a326f9305cd548fa27812dac04c7825",
     "packages": [
         {
             "name": "alphagov/notifications-php-client",
@@ -1316,10 +1316,10 @@
         },
         {
             "name": "ministryofjustice/hale",
-            "version": "4.37.2",
+            "version": "4.37.3",
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/ministryofjustice/hale/releases/download/4.37.2/hale-4.37.2.zip"
+                "url": "https://github.com/ministryofjustice/hale/releases/download/4.37.3/hale-4.37.3.zip"
             },
             "type": "wordpress-theme"
         },
@@ -1431,10 +1431,10 @@
         },
         {
             "name": "ministryofjustice/website-builder-blocks",
-            "version": "2.3.17",
+            "version": "2.3.18",
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/ministryofjustice/website-builder-blocks/releases/download/2.3.17/website-builder-blocks-2.3.17.zip"
+                "url": "https://github.com/ministryofjustice/website-builder-blocks/releases/download/2.3.18/website-builder-blocks-2.3.18.zip"
             },
             "require": {
                 "composer/installers": "^2.0"
