@@ -113,8 +113,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         unzip \
     && rm -rf /var/lib/apt/lists/*
 
-# ghostscript, hunspell and the C.UTF-8 locale. PDF thumbnails run gs, and the
-# justice theme's spellcheck runs hunspell. The packages are downloaded and
+# ghostscript, hunspell, jpegtran and the C.UTF-8 locale. PDF thumbnails run
+# gs, and the justice theme's spellcheck runs hunspell. jpegtran is local only:
+# EWWW Image Optimizer's bundled jpegtran is x86-64, so on an arm64 stack it
+# finds this one in /usr/bin instead (the deployed amd64 image uses the bundled
+# one). The packages are downloaded and
 # unpacked into /tmp/sysdeps rather than installed, because dpkg can't
 # configure them in this image and the runtime only needs their files.
 # `ldconfig -n` adds the short library links (libgs.so.10) that unpacking
@@ -135,6 +138,7 @@ RUN mkdir -p /tmp/debs/partial /tmp/sysdeps \
         ghostscript \
         fonts-urw-base35 \
         hunspell \
+        libjpeg-turbo-progs \
         "libtinfo6=${ncurses}" \
     && rm -f /tmp/debs/libtinfo6_*.deb \
     && for deb in /tmp/debs/*.deb; do dpkg-deb -x "$deb" /tmp/sysdeps; done \
@@ -150,7 +154,7 @@ RUN mkdir -p /tmp/debs/partial /tmp/sysdeps \
         echo "no multiarch library directory under /tmp/sysdeps/usr/lib"; exit 1; \
     fi \
     && ldconfig -n "$libdir" \
-    && for bin in gs hunspell; do \
+    && for bin in gs hunspell jpegtran; do \
         test -x "/tmp/sysdeps/usr/bin/$bin" || exit 1; \
         if LD_LIBRARY_PATH="$libdir" \
             ldd "/tmp/sysdeps/usr/bin/$bin" | grep -q "not found"; then \
@@ -158,7 +162,7 @@ RUN mkdir -p /tmp/debs/partial /tmp/sysdeps \
         fi; \
     done \
     && echo "libraries not staged, so expected in the runtime base:" \
-    && { for bin in gs hunspell; do \
+    && { for bin in gs hunspell jpegtran; do \
             LD_LIBRARY_PATH="$libdir" \
                 ldd "/tmp/sysdeps/usr/bin/$bin"; \
         done; } \
@@ -456,6 +460,7 @@ COPY opt/php/load.php /usr/src/wordpress/wp-content/mu-plugins/load.php
 COPY opt/php/application.php /usr/src/wordpress/wp-content/mu-plugins/application.php
 COPY opt/php/search-term-limit.php /usr/src/wordpress/wp-content/mu-plugins/search-term-limit.php
 COPY opt/php/auth0.php /usr/src/wordpress/wp-content/mu-plugins/auth0.php
+COPY opt/php/ewww-api-block.php /usr/src/wordpress/wp-content/mu-plugins/ewww-api-block.php
 COPY opt/php/error-handling.php /usr/src/wordpress/error-handling.php
 COPY opt/php/wp-cron-multisite.php /usr/src/wordpress/wp-cron-multisite.php
 # Health check script for /healthz. Only reachable through nginx's internal
