@@ -63,6 +63,18 @@ describe("calculate (req phase)", function()
         assert.equals(0, (cost.calculate(_req("/search", "ua", "GET", false), rules, mock_regex)))
     end)
 
+    it("matches cached predicate, treating an absent signal as uncached", function()
+        local rules = { _req_rule("uncached", 9, { cached = false }) }
+        local function sig(cached)
+            local s = _req("/news/", "ua", "GET", false)
+            s.cached = cached
+            return s
+        end
+        assert.equals(9, (cost.calculate(sig(false), rules, mock_regex)))
+        assert.equals(9, (cost.calculate(sig(nil),   rules, mock_regex)))
+        assert.equals(0, (cost.calculate(sig(true),  rules, mock_regex)))
+    end)
+
     it("matches query_pattern when query string present", function()
         local rules = { _req_rule("probe", 30, { query_pattern = "probe=" }) }
         assert.equals(30, (cost.calculate(_req("/", "ua", "GET", true, "probe=948726"), rules, mock_regex)))

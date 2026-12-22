@@ -31,13 +31,17 @@
 --   {
 --     "emission_interval": <number>,   -- Optional. Milliseconds per token
 --                                      --   (i.e. the inverse of the sustained
---                                      --   request rate). Must be > 0.
---                                      --   Default: 100  (10 req/s sustained)
+--                                      --   token rate). Must be > 0.
+--                                      --   Default: 10 (100 tokens/s = 10
+--                                      --   uncached req/s at cost 10, or 100
+--                                      --   page-cache HITs/s at cost 1)
 --
 --     "burst": <number>,               -- Optional. Burst capacity in ms.
 --                                      --   Allows short bursts above the
 --                                      --   sustained rate. Must be >= 0.
---                                      --   Default: 150000 (150 s of burst)
+--                                      --   Default: 150000 (150 s of burst
+--                                      --   = 15000 tokens at the default
+--                                      --   emission_interval)
 --
 --     "penalty_ttl": <integer>,        -- Optional. TTL in ms applied to
 --                                      --   penalty state. Must be >= 0.
@@ -105,21 +109,29 @@
 --                                  --   Case-sensitive.
 --   "has_query":     <boolean>     -- true = match only requests with a query
 --                                  --   string; false = only those without.
+--   "cached":        <boolean>     -- true = match only requests served from
+--                                  --   the page cache (HIT); false = only those
+--                                  --   rendered by PHP. Charged in the same
+--                                  --   GCRA write as every other req rule.
 --
 -- Response-phase match predicates (phase = "res"):
 --   "status":        <integer>     -- Exact HTTP status match. 100..599.
 --
 -- Example:
 --   SET firewall:rules '[
---     {"name":"req-wp-install-probe", "phase":"req", "cost":9999,
+--     {"name":"req-base",             "phase":"req", "cost":1,
+--        "match":{}},
+--     {"name":"req-uncached",         "phase":"req", "cost":9,
+--        "match":{"cached":false}},
+--     {"name":"req-wp-install-probe", "phase":"req", "cost":99990,
 --        "match":{"uri_pattern":"^/wp-admin/install\\.php$"}},
---     {"name":"req-php-post",         "phase":"req", "cost":10,
+--     {"name":"req-php-post",         "phase":"req", "cost":100,
 --        "match":{"uri_pattern":"\\.php$","method":"POST"}},
---     {"name":"req-sqlmap-ua",        "phase":"req", "cost":50,
+--     {"name":"req-sqlmap-ua",        "phase":"req", "cost":500,
 --        "match":{"ua_pattern":"sqlmap"}},
---     {"name":"res-404",              "phase":"res", "cost":50,
+--     {"name":"res-404",              "phase":"res", "cost":500,
 --        "match":{"status":404}},
---     {"name":"res-499",              "phase":"res", "cost":25,
+--     {"name":"res-499",              "phase":"res", "cost":250,
 --        "match":{"status":499}}
 --   ]'
 --
@@ -277,6 +289,7 @@ local _ALLOWED_REQ_MATCH_KEYS = {
     query_pattern = true,
     method        = true,
     has_query     = true,
+    cached        = true,
 }
 
 local _ALLOWED_RES_MATCH_KEYS = {
@@ -296,8 +309,11 @@ local function _validate_req_match(match)
     if match.method ~= nil and type(match.method) ~= "string" then
         return false, "match.method must be a string (got " .. type(match.method) .. ")"
     end
-    if match.has_query ~= nil and type(match.has_query) ~= "boolean" then
-        return false, "match.has_query must be a boolean (got " .. type(match.has_query) .. ")"
+    for _, field in ipairs({ "has_query", "cached" }) do
+        local v = match[field]
+        if v ~= nil and type(v) ~= "boolean" then
+            return false, "match." .. field .. " must be a boolean (got " .. type(v) .. ")"
+        end
     end
     for k in pairs(match) do
         if not _ALLOWED_REQ_MATCH_KEYS[k] then

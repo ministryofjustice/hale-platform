@@ -21,7 +21,7 @@ describe("firewall.defaults", function()
     end)
 
     it("pins canonical GCRA values", function()
-        assert.equals(100,     defaults.GCRA.emission_interval)
+        assert.equals(10,      defaults.GCRA.emission_interval)
         assert.equals(150000,  defaults.GCRA.burst)
         assert.equals(600000,  defaults.GCRA.penalty_ttl)
         assert.equals(10000,   defaults.GCRA.audit_maxlen)

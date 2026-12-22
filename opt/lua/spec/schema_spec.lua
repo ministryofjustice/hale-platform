@@ -495,6 +495,19 @@ describe("parse_rules", function()
         assert.is_truthy(warns[1]:find("has_query"))
     end)
 
+    it("accepts req-rule with a boolean match.cached", function()
+        local rules, warns = schema.parse_rules({ _req_rule("req-uncached", 9, { cached = false }) })
+        assert.equals(1, #rules)
+        assert.same({ cached = false }, rules[1].match)
+        assert.equals(0, #warns)
+    end)
+
+    it("skips req-rule whose match.cached is not a boolean", function()
+        local rules, warns = schema.parse_rules({ _req_rule("x", 9, { cached = "no" }) })
+        assert.equals(0, #rules)
+        assert.is_truthy(warns[1]:find("match.cached must be a boolean", 1, true))
+    end)
+
     it("skips req-rule with unknown match key", function()
         local raw = { _req_rule("x", 1, { uri_path = "/foo" }) }
         local rules, warns = schema.parse_rules(raw)

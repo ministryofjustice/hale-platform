@@ -6,7 +6,9 @@
 -- replaces). Invalidated per-URL by the WordPress purge mu-plugin on publish.
 --
 -- Wiring (in the `location ~ \.php$` block):
---   access_by_lua   -> pagecache.fetch()         serve HIT, or flag MISS to store
+--   access_by_lua   -> firewall.req{cached = pagecache.lookup}
+--                                                 price the request by HIT/MISS
+--                   -> pagecache.fetch()         serve HIT, or flag MISS to store
 --   header_filter   -> pagecache.filter_headers()decide if the response is storeable
 --   body_filter     -> pagecache.capture_body()  buffer the HTML (no cosocket here)
 --   log_by_lua      -> pagecache.store()         persist to Redis via a 0-delay timer
@@ -276,14 +278,21 @@ return 1
 
 
 -- ============================================================================
--- fetch(): access phase. Serve a HIT, or flag the request to be stored on MISS.
+-- lookup(): access phase. Is there a cached copy of this request? Returns true
+-- on a HIT (blob held in ngx.ctx for fetch() to serve), false otherwise -
+-- flagging a MISS to be stored. Memoised per request so the firewall can ask
+-- first (to price the request) without a second Redis round trip.
 -- ============================================================================
-function _M.fetch()
-    if not ENABLED then set_status("off"); return end
+function _M.lookup()
+    local ctx = ngx.ctx
+    if ctx.pc_looked_up then return ctx.pc_blob ~= nil end
+    ctx.pc_looked_up = true
+
+    if not ENABLED then set_status("off"); return false end
     if not request_cacheable() then
         ngx.header["X-Page-Cache"] = "BYPASS"
         set_status("bypass")
-        return
+        return false
     end
 
     -- Steady-state "inactive" costs nothing: a snapshot that is still fresh
@@ -293,17 +302,17 @@ function _M.fetch()
     -- property of the request, not of cache warmth.
     if state_fresh() and state.mode == "inactive" then
         set_status("inactive")
-        return
+        return false
     end
 
     local red = redis_pool.connect()
-    if not red then set_status("down"); return end       -- fail-open -> PHP
+    if not red then set_status("down"); return false end -- fail-open -> PHP
 
     refresh_state(red)
     if state.mode == "inactive" then
         redis_pool.release(red)
         set_status("inactive")
-        return
+        return false
     end
 
     local key  = build_key()
@@ -322,16 +331,28 @@ function _M.fetch()
                 tonumber(time_res[1]) * 1000000 + (tonumber(time_res[2]) or 0))
         end
         redis_pool.release(red)
-        ngx.ctx.pc_key     = key                         -- remember for store phase
-        ngx.ctx.pc_fence   = build_fence_key()
-        ngx.ctx.pc_started = started
-        ngx.ctx.pc_store   = true
+        ctx.pc_key     = key                             -- remember for store phase
+        ctx.pc_fence   = build_fence_key()
+        ctx.pc_started = started
+        ctx.pc_store   = true
         set_status("miss")
-        return
+        return false
     end
     redis_pool.release(red)
 
-    local ct, hdrs, body = decode_blob(blob)
+    ctx.pc_blob = blob
+    return true
+end
+
+
+-- ============================================================================
+-- fetch(): access phase. Serve a HIT, or flag the request to be stored on MISS.
+-- Reuses lookup()'s answer when something (the firewall) already asked.
+-- ============================================================================
+function _M.fetch()
+    if not _M.lookup() then return end
+
+    local ct, hdrs, body = decode_blob(ngx.ctx.pc_blob)
 
     ngx.header["Content-Type"] = ct
     for _, h in ipairs(hdrs or {}) do
