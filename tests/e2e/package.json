@@ -9,6 +9,6 @@
     "@playwright/test": "1.62.1"
   },
   "devDependencies": {
-    "browserstack-node-sdk": "^1.73.0"
+    "browserstack-node-sdk": "^1.81.12"
   }
 }
