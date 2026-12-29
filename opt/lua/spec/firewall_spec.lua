@@ -134,10 +134,13 @@ describe("firewall request scoring (base 1 + uncached 9, one Redis write)", func
     end)
 
     after_each(function()
-        clear_ip_keys()
-        admin:del("firewall:rules")
-        admin:close()
-        red:close()
+        if admin then
+            clear_ip_keys()
+            admin:del("firewall:rules")
+            admin:close()
+        end
+        if red then red:close() end
+        admin, red = nil, nil
         _G.ngx = saved_ngx
         package.loaded["firewall"]       = nil
         package.loaded["firewall.cache"] = nil
