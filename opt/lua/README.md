@@ -389,7 +389,7 @@ in a single Redis write. To get the `cached` signal, `firewall.req()` calls
 `pagecache.lookup()` once the zero-Redis fast paths have passed, so blocked
 IPs never trigger a lookup. `pagecache.fetch()` then reuses that answer.
 If the lookup fails, the request counts as uncached. See
-[spec/request_scoring_spec.lua](spec/request_scoring_spec.lua).
+[spec/firewall_spec.lua](spec/firewall_spec.lua).
 
 There is **no separate action enum**: every rule contributes to the
 single per-IP GCRA bucket, and the bucket is the only blocking
