@@ -37,8 +37,14 @@ _M.PENALTIES_VERSION_KEY = "firewall:penalties_version" -- cluster-wide blocked_
 -- GCRA bucket parameters used by gcra.check() and as the baseline applied
 -- by config.parse_config() to firewall:config. Every field here is an
 -- operator tunable, exposed via the WordPress admin UI.
+--
+-- Cost scale: a page-cache HIT costs 1 token (req-base) and an uncached
+-- request 10 (req-base 1 + req-uncached 9). 10 ms per token refills 100
+-- tokens/s = 10 uncached req/s sustained; 150 s of burst = 15000 tokens =
+-- 1500 uncached requests. Only cost x emission_interval matters, so if this
+-- changes, scale rule costs by the inverse factor to keep the same limits.
 _M.GCRA = {
-    emission_interval = 100,            -- ms per token
+    emission_interval = 10,             -- ms per token
     burst             = 150000,         -- ms of burst capacity
     penalty_ttl       = 600000,         -- ms; written to block key on GCRA block (0 = disabled)
     audit_enabled     = false,

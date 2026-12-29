@@ -8,7 +8,8 @@
 -- USAGE (request phase):
 --   local cost = require "firewall.cost"
 --   local total, breakdown = cost.calculate(
---       { uri = uri, ua = ua, method = method, has_query = has_query, query = query },
+--       { uri = uri, ua = ua, method = method, has_query = has_query, query = query,
+--         cached = cached },
 --       cache.get_rules("req"),
 --       ngx.re.find  -- or any fn(subject, pattern) -> truthy if matches
 --   )
@@ -46,6 +47,11 @@ local function _match_req(match, signals, regex_fn)
         return false
     end
     if match.has_query ~= nil and match.has_query ~= signals.has_query then
+        return false
+    end
+    -- An absent signal counts as uncached: without a page-cache answer the
+    -- request is rendered by PHP.
+    if match.cached ~= nil and match.cached ~= (signals.cached == true) then
         return false
     end
     if match.query_pattern then

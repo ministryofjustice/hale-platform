@@ -19,7 +19,7 @@ describe("gcra module", function()
 
     it("exports DEFAULTS", function()
         assert.is_table(gcra.DEFAULTS)
-        assert.equals(100, gcra.DEFAULTS.emission_interval)
+        assert.equals(10, gcra.DEFAULTS.emission_interval)
         assert.equals(150000, gcra.DEFAULTS.burst)
         assert.equals(600000, gcra.DEFAULTS.penalty_ttl)
     end)

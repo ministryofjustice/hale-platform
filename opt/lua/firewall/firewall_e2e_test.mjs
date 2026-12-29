@@ -11,8 +11,9 @@
 //
 //    firewall:rules
 //      [{"name":"req-base","phase":"req","cost":1,"match":{}},
-//       {"name":"req-yisou","phase":"req","cost":50,"match":{"ua_pattern":"YisouSpider"}},
-//       {"name":"req-jsp","phase":"req","cost":40,"match":{"uri_pattern":"\\.jsp$"}}]
+//       {"name":"req-uncached","phase":"req","cost":9,"match":{"cached":false}},
+//       {"name":"req-yisou","phase":"req","cost":500,"match":{"ua_pattern":"YisouSpider"}},
+//       {"name":"req-jsp","phase":"req","cost":400,"match":{"uri_pattern":"\\.jsp$"}}]
 //
 //    firewall:config
 //      {"mode":"enforce"}
@@ -431,9 +432,11 @@ test("e2e: repeated YisouSpider requests are eventually rate-limited (429)", asy
   const ip = "10.3.0.2";
   await resetRateLimitState();
 
-  // YisouSpider costs 51 per request (base 1 + yisou 50).
-  // Under any reasonable GCRA config (burst <= 200 s, emission_interval <= 1000 ms)
-  // 60 requests will exhaust capacity and produce a 429.
+  // YisouSpider costs 501-510 per request (base 1 + uncached 9 unless a
+  // page-cache HIT + yisou 500). At the default GCRA config (capacity =
+  // burst / emission_interval = 15000 tokens) that is ~30 requests, so 60
+  // requests will produce a 429. Configs with capacity above ~30000 tokens
+  // (60 x 501) would need a longer loop.
   let got429 = false;
   for (let i = 0; i < 60; i++) {
     const res = await sendRequest(ip, { ua: "YisouSpider" });
@@ -476,7 +479,8 @@ test("e2e: JSP path probes are rate-limited quickly", async () => {
   const ip = "10.3.0.5";
   await resetRateLimitState();
 
-  // JSP cost: base(1) + jsp rule(40) = 41 per request — exhausts burst in ~30-40 hits
+  // JSP cost: base(1) + uncached(9) + jsp rule(400) = 410 per request — exhausts
+  // the 15000-token burst in ~37 hits
   let got429 = false;
   for (let i = 0; i < 60; i++) {
     const res = await sendRequest(ip, { path: "/admin/login.jsp" });

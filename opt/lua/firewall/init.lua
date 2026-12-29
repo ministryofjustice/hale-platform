@@ -4,7 +4,7 @@
 --
 -- Wired up in nginx.conf / wordpress.conf:
 --   init_worker_by_lua_block { require("firewall").init() }
---   access_by_lua_block      { require("firewall").req()  }
+--   access_by_lua_block      { require("firewall").req({ cached = require("pagecache").lookup }) }
 --   log_by_lua_block         { require("firewall").res()  }
 --
 -- Admin endpoints (stats, validate, clear-penalties) live in
@@ -111,8 +111,25 @@ end
 
 -- REQUEST PHASE — access_by_lua. See README.md → "Request flow" /
 -- "Operating modes" / "Design decisions".
+--
+-- opts.cached: boolean, or a function returning one (e.g. pagecache.lookup),
+-- saying whether this request will be served from the page cache. Feeds the
+-- req-phase `cached` rule predicate so a base cost and an uncached surcharge
+-- land in a single GCRA write. A function is only called once the
+-- zero-Redis fast paths have passed, so blocked IPs never trigger a lookup.
 
-function _M.req()
+-- Fail-open: a lookup error counts as uncached, the same as PHP rendering it.
+local function resolve_cached(cached)
+    if type(cached) ~= "function" then return cached == true end
+    local ok, res = pcall(cached)
+    if not ok then
+        ngx.log(ngx.WARN, "[firewall] event=cached_lookup_error err=", res)
+        return false
+    end
+    return res == true
+end
+
+function _M.req(opts)
     if not FIREWALL_ENABLED then ngx.var.firewall_info = "disabled"; return end
 
     -- realip module has rewritten remote_addr from X-Forwarded-For.
@@ -143,6 +160,7 @@ function _M.req()
     local method    = ngx.var.request_method
     local args      = ngx.var.args
     local has_query = (args ~= nil and args ~= "")
+    local cached    = resolve_cached(opts and opts.cached)
 
     -- ngx.exit() raises a Lua error internally, so it must NOT run inside
     -- pcall (which would swallow it and let the request through). Set a flag
@@ -162,7 +180,8 @@ function _M.req()
 
         local req_rules = cache.get_rules("req")
         local request_cost, breakdown = cost_module.calculate(
-            { uri = uri, ua = ua, method = method, has_query = has_query, query = args },
+            { uri = uri, ua = ua, method = method, has_query = has_query, query = args,
+              cached = cached },
             req_rules,
             ngx_regex_match
         )

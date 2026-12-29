@@ -360,13 +360,36 @@ Each entry in `firewall:rules` is `{name, phase, cost, match}`:
   `"res"` (evaluated in `log_by_lua`).
 - **`cost`** — required integer in `0..99999`. `0` = audit-only (matches
   appear in the breakdown but add no tokens); a value `>=` bucket
-  capacity guarantees a block on first match.
+  capacity guarantees a block on first match. Costs are on a scale where
+  a page-cache HIT is 1 and an uncached request is 10. Default capacity is
+  `burst / emission_interval` = 150000 / 10 = 15000 tokens, refilling at 100
+  tokens/s.
 - **`match`** — required object. An empty `{}` matches every request.
   Predicate keys are phase-specific:
   - **req** — `uri_pattern` / `ua_pattern` / `query_pattern` (PCRE,
     case-insensitive), `method` (exact, case-sensitive), `has_query`
-    (boolean). Predicates within a rule are AND'd.
+    (boolean), `cached` (boolean — `true` when the page cache will serve
+    the request, `false` when PHP renders it). Predicates within a rule
+    are AND'd.
   - **res** — `status` (integer 100–599).
+
+All matching rules in a phase are summed and charged in **one** GCRA
+`EVALSHA`, whose only mutation is the TAT `SET` (with audit off). For
+example, a base cost plus an uncached surcharge:
+
+```json
+[
+  {"name":"req-base",     "phase":"req", "cost":1, "match":{}},
+  {"name":"req-uncached", "phase":"req", "cost":9, "match":{"cached":false}}
+]
+```
+
+scores a page-cache HIT at 1 and an uncached request at 1 + 9 = 10, both
+in a single Redis write. To get the `cached` signal, `firewall.req()` calls
+`pagecache.lookup()` once the zero-Redis fast paths have passed, so blocked
+IPs never trigger a lookup. `pagecache.fetch()` then reuses that answer.
+If the lookup fails, the request counts as uncached. See
+[spec/firewall_spec.lua](spec/firewall_spec.lua).
 
 There is **no separate action enum**: every rule contributes to the
 single per-IP GCRA bucket, and the bucket is the only blocking
@@ -609,7 +632,7 @@ only record**. No audit stream entry is written.
 | File | Responsibility |
 |---|---|
 | `nginx.conf` | `lua_package_path`, shared dicts, `init_worker_by_lua_block`, the `env` whitelist (`FIREWALL_*`, `PAGECACHE_*`, `REDIS_*`), log format (`host=` + `fw_info=` + `pc=`). |
-| `wordpress.conf` | Production server block. Firewall: `access_by_lua_block { firewall.req() }`, `log_by_lua_block { firewall.res() }`; `location ^~ /firewall/` restricted to loopback — dispatches all admin endpoints via `firewall.admin.handle_route()`. Page cache: all four `*_by_lua` hooks in the PHP location (see [Page cache → Request lifecycle](#request-lifecycle)) plus the `$pagecache_status` map var. |
+| `wordpress.conf` | Production server block. Firewall: `access_by_lua_block { firewall.req({ cached = pagecache.lookup }) }`, `log_by_lua_block { firewall.res() }`; `location ^~ /firewall/` restricted to loopback — dispatches all admin endpoints via `firewall.admin.handle_route()`. Page cache: all four `*_by_lua` hooks in the PHP location (see [Page cache → Request lifecycle](#request-lifecycle)) plus the `$pagecache_status` map var. |
 | `localwordpress.conf` | Local-dev equivalent. Same structure, no loopback restriction on `/firewall/`. |
 
 ### PHP (`hale-components/inc/`)
@@ -800,7 +823,8 @@ one exported function each:
 
 | Phase | Hook | Function | Job |
 |---|---|---|---|
-| access | `access_by_lua` | `fetch()` | Serve a HIT (`ngx.print` + exit, PHP skipped), or snapshot Redis time and flag the request to be stored on MISS |
+| access | `access_by_lua` | `lookup()` | Called by `firewall.req()` to price the request. Finds a HIT (held in `ngx.ctx`), or snapshots Redis time and flags the request to be stored on MISS. Memoised per request |
+| access | `access_by_lua` | `fetch()` | Serve the HIT found by `lookup()` (`ngx.print` + exit, PHP skipped). Runs `lookup()` itself if the firewall didn't |
 | header filter | `header_filter_by_lua` | `filter_headers()` | Confirm the *response* is safe to store; emit `X-Page-Cache` |
 | body filter | `body_filter_by_lua` | `capture_body()` | Buffer the HTML chunks; enforce `PAGECACHE_MAX_BYTES`; record eof. No cosockets allowed in this phase, so no Redis I/O here |
 | log | `log_by_lua` | `store()` | Schedule the Redis write in a 0-delay timer (timer contexts allow cosockets), after the response has been sent |
@@ -892,7 +916,7 @@ TTL.
 
 The fence closes it:
 
-1. On MISS, `fetch()` snapshots **Redis's own clock** (`TIME`, converted
+1. On MISS, `lookup()` snapshots **Redis's own clock** (`TIME`, converted
    to integer microseconds — not local wall-clock, which drifts across
    pods) as the render start time.
 2. On publish, the purge plugin `DEL`s the content key **and** stamps
@@ -1101,15 +1125,15 @@ with `phase: "res"` (see "Rule schema" above). For example:
 
 ```json
 [
-  {"name":"res-404","phase":"res","cost":50,"match":{"status":404}},
-  {"name":"res-499","phase":"res","cost":25,"match":{"status":499}}
+  {"name":"res-404","phase":"res","cost":500,"match":{"status":404}},
+  {"name":"res-499","phase":"res","cost":250,"match":{"status":499}}
 ]
 ```
 
 | Status | Suggested cost | Rationale |
 |---|---|---|
-| 404 | 50 | Probing for vulnerable paths that nothing legitimate requests |
-| 499 | 25 | Client closed connection — real users rarely abort, scanners fire-and-forget |
+| 404 | 500 | Probing for vulnerable paths that nothing legitimate requests |
+| 499 | 250 | Client closed connection — real users rarely abort, scanners fire-and-forget |
 
 Adding a new status is one rule entry in `firewall:rules`; no application
 logic changes.
